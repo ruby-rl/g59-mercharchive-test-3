@@ -4,7 +4,7 @@
   --muted: #cfcfcf;
   --border: #e2e2e2;
   --bg: #000000;
-  --thumb-border: #ffffff; /* product image border color (change to #000 for black) */
+  --thumb-border: #000000; /* product image border color */
 }
 
 * { box-sizing: border-box; }
@@ -128,13 +128,16 @@ a { color: inherit; }
 
 /* one collection/drop within a category page */
 .collection {
-  border-top: 1px solid var(--border);
-  padding: 30px 0;
+  background: #ffffff;
+  color: #1a1a1a;
+  border-top: none;
+  padding: 30px 20px;
+  margin-bottom: 24px;
 }
 
 .collection:first-of-type {
   border-top: none;
-  padding-top: 6px;
+  padding-top: 30px;
 }
 
 .collection h2 {
@@ -146,7 +149,7 @@ a { color: inherit; }
 .collection-meta {
   margin: 0 0 14px;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: #555;
 }
 
 .collection-meta a {
@@ -388,7 +391,7 @@ footer.site-footer {
 .collection.has-banner h2 {
   position: relative;
   padding: 18px 14px;
-  color: #fff;
+  color: #1a1a1a;
   z-index: 1;
 }
 

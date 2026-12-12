@@ -23,27 +23,76 @@ function initLightbox() {
   const closeBtn = document.getElementById("lightbox-close");
   if (!lightbox || !lightboxImg) return;
 
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+
+  // The photos the lightbox can flip through (everything in the same
+  // group within the same drop), and which one is showing.
+  let groupButtons = [];
+  let groupIndex = 0;
+
   function closeLightbox() {
     lightbox.classList.remove("open");
     lightboxImg.src = "";
+    groupButtons = [];
+  }
+
+  function getGroupButtons(button) {
+    const group = button.dataset.group;
+    const section = button.closest(".collection");
+    if (!group || !section) return [button];
+    return Array.from(section.querySelectorAll(".thumb")).filter(
+      (b) => b.dataset.group === group
+    );
+  }
+
+  function showButton(button) {
+    const img = button.querySelector("img");
+    if (!img) return;
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+
+    const name = button.dataset.name || "";
+    const info = button.dataset.info || "";
+    if (nameEl) nameEl.textContent = name;
+    if (descEl) descEl.textContent = info;
+    if (infoBox) infoBox.classList.toggle("has-content", Boolean(name || info));
+
+    const multiple = groupButtons.length > 1;
+    if (prevBtn) prevBtn.hidden = !multiple;
+    if (nextBtn) nextBtn.hidden = !multiple;
+
+    // warm up the neighbors so flipping feels instant
+    if (multiple) {
+      [1, -1].forEach((step) => {
+        const n = groupButtons[(groupIndex + step + groupButtons.length) % groupButtons.length];
+        const nImg = n && n.querySelector("img");
+        if (nImg) new Image().src = nImg.src;
+      });
+    }
+  }
+
+  function step(direction) {
+    if (groupButtons.length < 2) return;
+    groupIndex = (groupIndex + direction + groupButtons.length) % groupButtons.length;
+    showButton(groupButtons[groupIndex]);
   }
 
   // Delegated on document so it keeps working for thumbnails added later
   // by infinite scroll, without needing to re-attach anything.
   document.addEventListener("click", (event) => {
+    const arrow = event.target.closest(".lightbox-arrow");
+    if (arrow) {
+      step(arrow === prevBtn ? -1 : 1);
+      return;
+    }
+
     const button = event.target.closest(".thumb");
     if (button) {
-      const img = button.querySelector("img");
-      if (img) {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-
-        const name = button.dataset.name || "";
-        const info = button.dataset.info || "";
-        if (nameEl) nameEl.textContent = name;
-        if (descEl) descEl.textContent = info;
-        if (infoBox) infoBox.classList.toggle("has-content", Boolean(name || info));
-
+      if (button.querySelector("img")) {
+        groupButtons = getGroupButtons(button);
+        groupIndex = Math.max(0, groupButtons.indexOf(button));
+        showButton(button);
         lightbox.classList.add("open");
       }
       return;
@@ -58,10 +107,26 @@ function initLightbox() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && lightbox.classList.contains("open")) {
-      closeLightbox();
-    }
+    if (!lightbox.classList.contains("open")) return;
+    if (event.key === "Escape") closeLightbox();
+    else if (event.key === "ArrowLeft") step(-1);
+    else if (event.key === "ArrowRight") step(1);
   });
+
+  // swipe left/right on phones
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lightbox.addEventListener("touchstart", (event) => {
+    const t = event.changedTouches[0];
+    touchStartX = t.clientX;
+    touchStartY = t.clientY;
+  }, { passive: true });
+  lightbox.addEventListener("touchend", (event) => {
+    const t = event.changedTouches[0];
+    const dx = t.clientX - touchStartX;
+    const dy = t.clientY - touchStartY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
 }
 
 function initNavHighlighting() {

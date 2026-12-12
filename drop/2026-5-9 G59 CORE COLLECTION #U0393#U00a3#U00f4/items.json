@@ -1,50 +1,62 @@
 {
-  " 1.jpg": {
+  "1.jpg": {
     "name": "G59 core hoodie front (black)",
-    "info": "80$"
+    "info": "80$",
+    "group": "hoodie"
   },
-  " 2.jpg": {
+  "2.jpg": {
     "name": "G59 core hoodie back (black)",
-    "info": "80$"
+    "info": "80$",
+    "group": "hoodie"
   },
-  " 3.jpg": {
+  "3.jpg": {
     "name": "G59 core crewneck front (black)",
-    "info": "78$"
+    "info": "78$",
+    "group": "crewneck"
   },
-  " 4.jpg": {
+  "4.jpg": {
     "name": "G59 core crewneck back (black)",
-    "info": "78$"
+    "info": "78$",
+    "group": "crewneck"
   },
-  " 5.jpg": {
+  "5.jpg": {
     "name": "G59 core tee front (black)",
-    "info": "40$"
+    "info": "40$",
+    "group": "tee"
   },
-  " 6.jpg": {
+  "6.jpg": {
     "name": "G59 core tee back (black)",
-    "info": "40$"
+    "info": "40$",
+    "group": "tee"
   },
-  " 7.jpg": {
+  "7.jpg": {
     "name": "G59 core sweatpants front (black)",
-    "info": "80$"
+    "info": "80$",
+    "group": "sweatpants"
   },
-  " 8.jpg": {
+  "8.jpg": {
     "name": "G59 core sweatpants back (black)",
-    "info": "80$"
+    "info": "80$",
+    "group": "sweatpants"
   },
-  " 9.jpg": {
+  "9.jpg": {
     "name": "G59 core snapback front (black)",
-    "info": "30$"
+    "info": "30$",
+    "group": "snapback"
   },
   "10.jpg": {
     "name": "G59 core snapback back (black)",
-    "info": "30$"
+    "info": "30$",
+    "group": "snapback"
   },
   "11.jpg": {
     "name": "G59 core socks (black)",
-    "info": "16$"
+    "info": "16$",
+    "group": "socks"
   },
   "12.jpg": {
     "name": "G59 core socks (white)",
-    "info": "16$"
+    "info": "16$",
+    "group": "socks"
   }
 }

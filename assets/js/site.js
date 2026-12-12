@@ -6,6 +6,8 @@
 let sectionObserver = null;
 let currentVisibleId = null;
 let isLoadingNext = false;
+let infiniteObserver = null;
+let isLoadingAll = false;
 
 document.addEventListener("DOMContentLoaded", () => {
   initLightbox();
@@ -170,23 +172,70 @@ function initSearch() {
   if (!input) return;
   input.addEventListener("input", () => {
     applyFilter(input.value.trim().toLowerCase());
+    // make sure the other pages (tour, collabs, ...) are loaded so the
+    // search covers the whole site, not just what you've scrolled past
+    if (input.value.trim() !== "") loadAllCategories();
   });
 }
 
+async function loadAllCategories() {
+  if (isLoadingAll) return;
+  isLoadingAll = true;
+  try {
+    for (let i = 0; i < 20 && document.body.dataset.nextCategory; i++) {
+      const before = document.body.dataset.nextCategory;
+      while (isLoadingNext) await new Promise((r) => setTimeout(r, 100));
+      if (!document.body.dataset.nextCategory) break;
+      await loadNextCategory(infiniteObserver || { disconnect() {} });
+      if (document.body.dataset.nextCategory === before) break; // load failed
+    }
+  } finally {
+    isLoadingAll = false;
+    const input = document.getElementById("search-input");
+    if (input) applyFilter(input.value.trim().toLowerCase());
+  }
+}
+
+// Searches drop titles AND item names/prices (from items.json). Every word
+// you type has to match somewhere in "drop title + item name + item info",
+// so "hoodie", "socks", "red camo", or "essentials hoodie" all work. A tile
+// also stays visible when another photo in its group matches (so searching
+// "back" still shows the front tile that has the back behind its arrow).
 function applyFilter(query) {
+  const terms = query.split(/\s+/).filter(Boolean);
+
   document.querySelectorAll(".category-block").forEach((block) => {
     let anyVisible = false;
     const emptyMsg = block.querySelector(".empty-state");
 
     block.querySelectorAll(".collection[id]").forEach((section) => {
       const title = (section.dataset.title || "").toLowerCase();
-      const match = query === "" || title.includes(query);
-      section.classList.toggle("filtered-out", !match);
+      const tiles = Array.from(section.querySelectorAll(".thumb"));
 
-      if (match) anyVisible = true;
+      const tileMatches = new Map();
+      const matchedGroups = new Set();
+      tiles.forEach((tile) => {
+        const text = `${title} ${tile.dataset.name || ""} ${tile.dataset.info || ""}`.toLowerCase();
+        const match = terms.every((term) => text.includes(term));
+        tileMatches.set(tile, match);
+        if (match && tile.dataset.group) matchedGroups.add(tile.dataset.group);
+      });
+
+      let sectionHasMatch = tiles.length === 0 ? terms.every((t) => title.includes(t)) : false;
+      tiles.forEach((tile) => {
+        const match =
+          tileMatches.get(tile) ||
+          (tile.dataset.group && matchedGroups.has(tile.dataset.group));
+        tile.classList.toggle("filtered-out", !match);
+        if (match && !tile.hidden) sectionHasMatch = true;
+      });
+
+      const show = terms.length === 0 || sectionHasMatch;
+      section.classList.toggle("filtered-out", !show);
+      if (show) anyVisible = true;
     });
 
-    const hideBlock = query !== "" && !anyVisible && !emptyMsg;
+    const hideBlock = terms.length > 0 && !anyVisible && !emptyMsg;
     const heading = block.querySelector(".category-heading");
     if (heading) heading.classList.toggle("filtered-out", hideBlock);
     block.classList.toggle("filtered-out", hideBlock);
@@ -206,6 +255,7 @@ function initInfiniteScroll() {
     { rootMargin: "400px 0px 0px 0px" }
   );
 
+  infiniteObserver = observer;
   observer.observe(sentinel);
 }
 

@@ -114,11 +114,22 @@ function readItems(folderPath) {
   const itemsPath = path.join(folderPath, "items.json");
   if (!fs.existsSync(itemsPath)) return {};
   try {
-    return JSON.parse(fs.readFileSync(itemsPath, "utf8"));
+    const raw = JSON.parse(fs.readFileSync(itemsPath, "utf8"));
+    // Trim stray spaces around filenames so " 1.jpg" still matches 1.jpg
+    const cleaned = {};
+    for (const [key, value] of Object.entries(raw)) cleaned[key.trim()] = value;
+    return cleaned;
   } catch (err) {
     console.warn(`Could not parse items.json in ${folderPath}:`, err.message);
     return {};
   }
+}
+
+// Optional "hide": true on an item keeps its photo out of the grid but it
+// still shows up when you flip through its group in the lightbox.
+function isHidden(imgPath, items) {
+  const item = items[path.basename(imgPath)];
+  return Boolean(item && item.hide);
 }
 
 function itemAttrs(imgPath, items) {
@@ -127,6 +138,7 @@ function itemAttrs(imgPath, items) {
   let attrs = "";
   if (item.name) attrs += ` data-name="${escapeHtml(item.name)}"`;
   if (item.info) attrs += ` data-info="${escapeHtml(item.info)}"`;
+  if (item.group) attrs += ` data-group="${escapeHtml(item.group)}"`;
   return attrs;
 }
 
@@ -187,7 +199,7 @@ function buildCollectionSection(categoryKey, folderName) {
   const gridHtml = gridImages
     .map(
       (imgPath) =>
-        `<button class="thumb"${itemAttrs(imgPath, items)}><img src="${relFromRoot(imgPath)}" alt="${escapeHtml(title)} photo" loading="lazy" /></button>`
+        `<button class="thumb"${itemAttrs(imgPath, items)}${isHidden(imgPath, items) ? " hidden" : ""}><img src="${relFromRoot(imgPath)}" alt="${escapeHtml(title)} photo" loading="lazy" /></button>`
     )
     .join("\n        ");
 
@@ -281,7 +293,9 @@ function buildCategoryPage(category, categories) {
     <button id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
     <div class="lightbox-content">
       <div class="lightbox-image-wrap">
+        <button id="lightbox-prev" class="lightbox-arrow lightbox-prev" aria-label="Previous photo" hidden>&#8249;</button>
         <img id="lightbox-img" src="" alt="Full size merch photo" />
+        <button id="lightbox-next" class="lightbox-arrow lightbox-next" aria-label="Next photo" hidden>&#8250;</button>
       </div>
       <div id="lightbox-info" class="lightbox-info">
         <h2 id="lightbox-name"></h2>

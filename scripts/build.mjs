@@ -128,12 +128,12 @@ function readItems(folderPath) {
 // Optional "hide": true on an item keeps its photo out of the grid but it
 // still shows up when you flip through its group in the lightbox.
 function isHidden(imgPath, items) {
-  const item = items[path.basename(imgPath)];
+  const item = items[path.basename(imgPath).trim()];
   return Boolean(item && item.hide);
 }
 
 function itemAttrs(imgPath, items) {
-  const item = items[path.basename(imgPath)];
+  const item = items[path.basename(imgPath).trim()];
   if (!item) return "";
   let attrs = "";
   if (item.name) attrs += ` data-name="${escapeHtml(item.name)}"`;

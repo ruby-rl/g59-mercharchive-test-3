@@ -1,1 +1,230 @@
-
+{
+  "1.jpg": {
+    "name": "G59 essentials red camo zip hoodie front",
+    "group": "zip-hoodie-red-camo"
+  },
+  "2.jpg": {
+    "name": "G59 essentials red camo zip hoodie back",
+    "group": "zip-hoodie-red-camo",
+    "hide": true
+  },
+  "3.jpg": {
+    "name": "G59 essentials white zip hoodie front",
+    "group": "zip-hoodie-white"
+  },
+  "4.jpg": {
+    "name": "G59 essentials white zip hoodie back",
+    "group": "zip-hoodie-white",
+    "hide": true
+  },
+  "5.jpg": {
+    "name": "G59 essentials green camo zip hoodie front",
+    "group": "zip-hoodie-green-camo"
+  },
+  "6.jpg": {
+    "name": "G59 essentials green camo zip hoodie back",
+    "group": "zip-hoodie-green-camo",
+    "hide": true
+  },
+  "7.jpg": {
+    "name": "G59 essentials black zip hoodie front",
+    "group": "zip-hoodie-black"
+  },
+  "8.jpg": {
+    "name": "G59 essentials black zip hoodie back",
+    "group": "zip-hoodie-black",
+    "hide": true
+  },
+  "9.jpg": {
+    "name": "G59 essentials black crewneck front",
+    "group": "crewneck-black"
+  },
+  "10.jpg": {
+    "name": "G59 essentials black crewneck back",
+    "group": "crewneck-black",
+    "hide": true
+  },
+  "11.jpg": {
+    "name": "G59 essentials red camo crewneck front",
+    "group": "crewneck-red-camo"
+  },
+  "12.jpg": {
+    "name": "G59 essentials red camo crewneck back",
+    "group": "crewneck-red-camo",
+    "hide": true
+  },
+  "13.jpg": {
+    "name": "G59 essentials green camo crewneck front",
+    "group": "crewneck-green-camo"
+  },
+  "14.jpg": {
+    "name": "G59 essentials green camo crewneck back",
+    "group": "crewneck-green-camo",
+    "hide": true
+  },
+  "15.jpg": {
+    "name": "G59 essentials black tee front",
+    "group": "tee-black"
+  },
+  "16.jpg": {
+    "name": "G59 essentials black tee back",
+    "group": "tee-black",
+    "hide": true
+  },
+  "17.jpg": {
+    "name": "G59 essentials red camo tee front",
+    "group": "tee-red-camo"
+  },
+  "18.jpg": {
+    "name": "G59 essentials red camo tee back",
+    "group": "tee-red-camo",
+    "hide": true
+  },
+  "19.jpg": {
+    "name": "G59 essentials green camo tee front",
+    "group": "tee-green-camo"
+  },
+  "20.jpg": {
+    "name": "G59 essentials green camo tee back",
+    "group": "tee-green-camo",
+    "hide": true
+  },
+  "21.jpg": {
+    "name": "G59 essentials black pants front",
+    "group": "pants-black"
+  },
+  "22.jpg": {
+    "name": "G59 essentials black pants back",
+    "group": "pants-black",
+    "hide": true
+  },
+  "23.jpg": {
+    "name": "G59 essentials green camo sweatpants front",
+    "group": "sweatpants-green-camo"
+  },
+  "24.jpg": {
+    "name": "G59 essentials green camo sweatpants back",
+    "group": "sweatpants-green-camo",
+    "hide": true
+  },
+  "25.jpg": {
+    "name": "G59 essentials red camo shorts front",
+    "group": "shorts-red-camo"
+  },
+  "26.jpg": {
+    "name": "G59 essentials red camo shorts back",
+    "group": "shorts-red-camo",
+    "hide": true
+  },
+  "27.jpg": {
+    "name": "G59 essentials green camo shorts front",
+    "group": "shorts-green-camo"
+  },
+  "28.jpg": {
+    "name": "G59 essentials green camo shorts back",
+    "group": "shorts-green-camo",
+    "hide": true
+  },
+  "29.jpg": {
+    "name": "G59 essentials boxers 3-pack",
+    "group": "boxers"
+  },
+  "30.jpg": {
+    "name": "G59 essentials red camo boxers",
+    "group": "boxers",
+    "hide": true
+  },
+  "31.jpg": {
+    "name": "G59 essentials green camo boxers",
+    "group": "boxers",
+    "hide": true
+  },
+  "32.jpg": {
+    "name": "G59 essentials black boxers",
+    "group": "boxers",
+    "hide": true
+  },
+  "33.jpg": {
+    "name": "G59 essentials black snapback front",
+    "group": "snapback-black"
+  },
+  "34.jpg": {
+    "name": "G59 essentials black snapback back",
+    "group": "snapback-black",
+    "hide": true
+  },
+  "35.jpg": {
+    "name": "G59 essentials red snapback front",
+    "group": "snapback-red"
+  },
+  "36.jpg": {
+    "name": "G59 essentials red snapback back",
+    "group": "snapback-red",
+    "hide": true
+  },
+  "37.jpg": {
+    "name": "G59 essentials black beanie front",
+    "group": "beanie-black"
+  },
+  "38.jpg": {
+    "name": "G59 essentials black beanie back",
+    "group": "beanie-black",
+    "hide": true
+  },
+  "39.jpg": {
+    "name": "G59 essentials camo beanie front",
+    "group": "beanie-camo"
+  },
+  "40.jpg": {
+    "name": "G59 essentials camo beanie back",
+    "group": "beanie-camo",
+    "hide": true
+  },
+  "41.jpg": {
+    "name": "G59 essentials socks 3-pack",
+    "group": "socks"
+  },
+  "42.jpg": {
+    "name": "G59 essentials red camo socks",
+    "group": "socks",
+    "hide": true
+  },
+  "43.jpg": {
+    "name": "G59 essentials green camo socks",
+    "group": "socks",
+    "hide": true
+  },
+  "44.jpg": {
+    "name": "G59 essentials black socks",
+    "group": "socks",
+    "hide": true
+  },
+  "45.jpg": {
+    "name": "G59 essentials black chain wallet",
+    "group": "wallet-black"
+  },
+  "46.jpg": {
+    "name": "G59 essentials black chain wallet",
+    "group": "wallet-black",
+    "hide": true
+  },
+  "47.jpg": {
+    "name": "G59 essentials black chain wallet",
+    "group": "wallet-black",
+    "hide": true
+  },
+  "48.jpg": {
+    "name": "G59 essentials camo chain wallet",
+    "group": "wallet-camo"
+  },
+  "49.jpg": {
+    "name": "G59 essentials camo chain wallet",
+    "group": "wallet-camo",
+    "hide": true
+  },
+  "50.jpg": {
+    "name": "G59 essentials camo chain wallet",
+    "group": "wallet-camo",
+    "hide": true
+  }
+}

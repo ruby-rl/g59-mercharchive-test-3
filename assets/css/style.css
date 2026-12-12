@@ -295,6 +295,7 @@ a { color: inherit; }
 }
 
 .thumb[hidden] { display: none !important; }
+.thumb.filtered-out { display: none !important; }
 
 .lightbox-arrow {
   position: absolute;

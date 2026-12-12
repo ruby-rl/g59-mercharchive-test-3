@@ -54,6 +54,31 @@ function relFromRoot(absPath) {
     .join("/");
 }
 
+// Sorts photo paths so 2.jpg comes before 10.jpg (plain sorting would put
+// 10.jpg right after 1.jpg). Stray spaces at the start of a filename are
+// ignored, and everything that isn't a number is compared the same way as before.
+function sortKey(p) {
+  return path.dirname(p) + "/" + path.basename(p).trim();
+}
+
+function naturalCompare(a, b) {
+  const pa = sortKey(a).match(/\d+|\D+/g) || [];
+  const pb = sortKey(b).match(/\d+|\D+/g) || [];
+  const len = Math.min(pa.length, pb.length);
+  for (let i = 0; i < len; i++) {
+    const x = pa[i];
+    const y = pb[i];
+    if (x === y) continue;
+    if (/^\d/.test(x) && /^\d/.test(y)) {
+      const diff = Number(x) - Number(y);
+      if (diff !== 0) return diff;
+      return x.length - y.length;
+    }
+    return x < y ? -1 : 1;
+  }
+  return pa.length - pb.length;
+}
+
 // Recursively find every image inside a folder (handles nested subfolders).
 function findImages(dir) {
   let found = [];
@@ -66,7 +91,7 @@ function findImages(dir) {
       found.push(full);
     }
   }
-  return found.sort();
+  return found.sort(naturalCompare);
 }
 
 // Images directly inside a folder (not recursing into subfolders).
@@ -76,7 +101,7 @@ function findImagesShallow(dir) {
     .readdirSync(dir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && isImageFile(entry.name))
     .map((entry) => path.join(dir, entry.name))
-    .sort();
+    .sort(naturalCompare);
 }
 
 function readInfo(folderPath) {

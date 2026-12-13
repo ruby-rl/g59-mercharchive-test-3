@@ -1,5 +1,5 @@
 :root {
-  --max-width: 840px;
+  --max-width: none;
   --text: #ffffff;
   --muted: #cfcfcf;
   --border: #e2e2e2;
@@ -173,7 +173,7 @@ a { color: inherit; }
 /* gallery grid (used both for the per-collection grid and any flat grid) */
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 12px;
 }
 
@@ -392,13 +392,15 @@ footer.site-footer {
 .page-body {
   display: flex;
   align-items: flex-start;
-  max-width: var(--max-width);
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
 }
 
 .content {
   flex: 1;
   min-width: 0;
+  width: 100%;
   padding: 24px 20px 80px;
 }
 
@@ -455,4 +457,15 @@ footer.site-footer {
   .page-body {
     flex-direction: column;
   }
+}
+
+/* full-width layout + denser grid on phones */
+@media (max-width: 720px) {
+  .content { padding: 16px 8px 60px; }
+  .collection { padding: 20px 10px; }
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .thumb { border-width: 2px; }
 }

@@ -34,6 +34,21 @@ a { color: inherit; }
   padding-top: 20px;
 }
 
+/* home page header: put your picture at assets/img/header-bg.jpg
+   (it shows behind the logo, title and links; black if no picture yet) */
+.site-header.hero {
+  margin: -24px -20px 0;          /* stretch edge to edge */
+  padding: 44px 20px 36px;
+  background: #000 url("../img/header-bg.jpg") center / cover no-repeat;
+}
+
+.site-header.hero h1,
+.site-header.hero .social-caption {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+.site-header.hero .social-caption { margin-bottom: 0; }
+
 .site-header img.logo {
   width: 96px;
   height: 96px;

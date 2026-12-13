@@ -79,27 +79,32 @@ a { color: inherit; }
 .category-list {
   list-style: none;
   padding: 0;
-  margin: 30px auto 0;
-  max-width: 480px;
+  margin: 20px auto 0;
+  max-width: 760px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
+/* each button is now a picture */
 .category-list a {
   display: block;
-  padding: 14px 18px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: background 0.15s ease, transform 0.15s ease;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  line-height: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.category-list a img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .category-list a:hover {
-  background: #f6f6f6;
-  color: #1a1a1a;
-  transform: translateY(-1px);
+  opacity: 0.85;
+  transform: scale(1.01);
 }
 
 /* back link on category pages */
